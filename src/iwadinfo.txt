@@ -1,0 +1,11 @@
+IWad
+{
+	Name = "Veil of the Lantern"
+	Autoname = "veil.lantern"
+	Game = "Doom"
+	Config = "VeilLantern"
+	IWADName = "veil-of-the-lantern.ipk3"
+	Mapinfo = "mapinfo/doom2.txt"
+	MustContain = "VOTLINFO", "MAP01"
+	BannerColors = "24 1f 2c", "d8 b6 6f"
+}

@@ -1,0 +1,56 @@
+Texture VDOOR, 128, 128
+{
+	Patch "textures/VDOOR.png", 0, 0
+}
+
+Texture VBTNOFF, 128, 128
+{
+	Patch "textures/VBTNOFF.png", 0, 0
+}
+
+Texture VBTNON, 128, 128
+{
+	Patch "textures/VBTNON.png", 0, 0
+}
+
+Sprite VFSTA0, 96, 96
+{
+	Offset -112, -72
+	Patch "sprites/VFSTA0.png", 0, 0
+}
+
+Sprite VFSTB0, 96, 96
+{
+	Offset -112, -72
+	Patch "sprites/VFSTB0.png", 0, 0
+}
+
+Sprite VFSTC0, 96, 96
+{
+	Offset -112, -72
+	Patch "sprites/VFSTC0.png", 0, 0
+}
+
+Sprite VPISA0, 128, 96
+{
+	Offset -96, -72
+	Patch "sprites/VPISA0.png", 0, 0
+}
+
+Sprite VPISB0, 128, 96
+{
+	Offset -96, -72
+	Patch "sprites/VPISB0.png", 0, 0
+}
+
+Sprite VPGNA0, 64, 40
+{
+	Offset 32, 38
+	Patch "sprites/VPGNA0.png", 0, 0
+}
+
+Sprite VNPCA0, 64, 96
+{
+	Offset 32, 92
+	Patch "sprites/VNPCA0.png", 0, 0
+}

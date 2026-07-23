@@ -1,0 +1,130 @@
+gameinfo
+{
+	titlepage = "TITLEPIC"
+	creditpage = "CREDIT"
+	titlemusic = ""
+	titletime = 8
+	advisorytime = 0
+	pagetime = 5
+	chatsound = ""
+	finalemusic = ""
+	finaleflat = "-NOFLAT-"
+	finalepage = "CREDIT"
+	infopage = "CREDIT"
+	quitsound = ""
+	borderflat = "STNFLOOR"
+	telefogheight = 0
+	defkickback = 80
+	skyflatname = "F_SKY1"
+	defaultbloodcolor = "58 12 16"
+	defaultbloodparticlecolor = "88 20 24"
+	statusbarclass = "VOTLStatusBar"
+	intermissionmusic = ""
+	intermissioncounter = false
+	dimcolor = "20 18 28"
+	dimamount = 0.6
+	bluramount = 0.0
+	menuslidercolor = "Gold"
+	menusliderbackcolor = "Black"
+	definventorymaxamount = 25
+	defaultrespawntime = 12
+	defaultdropstyle = 1
+	pickupcolor = "d8 b6 6f"
+	quitmessages = "Leave the lantern unguarded?"
+	playerclasses = "VOTLPlayer"
+	pausesign = "-NOFLAT-"
+	gibfactor = 0.25
+	cursorpic = "CURSOR"
+	textscreenx = 10
+	textscreeny = 8
+	defaultendsequence = "Inter_Quiet"
+	maparrow = "maparrows/arrow.txt"
+	statscreen_mapnamefont = "*BigFont"
+	statscreen_finishedfont = "*SmallFont"
+	statscreen_enteringfont = "*SmallFont"
+	statscreen_contentfont = "*SmallFont"
+	statscreen_authorFont = "*SmallFont"
+	messageboxclass = "MessageBoxMenu"
+	menudelegateclass = "DoomMenuDelegate"
+	normforwardmove = 0x19, 0x32
+	normsidemove = 0x18, 0x28
+}
+
+clearepisodes
+episode MAP01
+{
+	name = "Begin"
+}
+
+	DoomEdNums
+	{
+		1 = "$Player1Start"
+		30010 = VOTLHubKey
+		30011 = VOTLGateButton
+		30012 = VOTLHubDoorButton
+		30013 = VOTLHubDoor
+		30014 = VOTLEndSwitch
+		30015 = VOTLSecretSwitch
+		30016 = VOTLSecretZone
+		30020 = VOTLPortalA
+		30021 = VOTLPortalB
+		30022 = VOTLPortalC
+		30023 = VOTLReturnPortal2
+		30024 = VOTLReturnPortal3
+		30025 = VOTLReturnPortal4
+		30030 = VOTLPistol
+		30040 = VOTLHubNPC
+		30100 = VOTLMeleeEnemy
+		30101 = VOTLRangedEnemy
+	}
+
+cluster 1
+{
+	hub
+	entertext = "$TXT_HUB1_ENTER"
+	exittext = "$TXT_HUB1_EXIT"
+}
+
+map MAP01 lookup "$MAP_THRESHOLD_COURT"
+{
+	levelnum = 1
+	cluster = 1
+	next = "MAP01"
+	sky1 = "CLDSKY", 0
+	music = "VOTLTEST"
+	nointermission
+}
+
+map MAP02 lookup "$MAP_SUNLESS_GARDEN"
+{
+	levelnum = 2
+	cluster = 1
+	next = "MAP01"
+	sky1 = "CLDSKY", 0
+	music = "VOTLTEST"
+	nointermission
+}
+
+map MAP03 lookup "$MAP_ASHEN_WELL"
+{
+	levelnum = 3
+	cluster = 1
+	next = "MAP01"
+	sky1 = "CLDSKY", 0
+	music = "VOTLTEST"
+	nointermission
+}
+
+map MAP04 lookup "$MAP_THIRD_GATE"
+{
+	levelnum = 4
+	cluster = 1
+	next = "MAP01"
+	sky1 = "CLDSKY", 0
+	music = "VOTLTEST"
+	nointermission
+}
+
+intermission Inter_Quiet
+{
+}

@@ -1,0 +1,8 @@
+version "4.14.0"
+
+#include "zscript/ui/dialogue.zs"
+#include "zscript/ui/statusbar.zs"
+#include "zscript/classes/player.zs"
+#include "zscript/classes/weapons.zs"
+#include "zscript/classes/items.zs"
+#include "zscript/classes/enemies.zs"

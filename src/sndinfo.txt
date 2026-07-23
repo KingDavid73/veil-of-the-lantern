@@ -1,0 +1,9 @@
+votl/pickup sounds/pickup.wav
+votl/button sounds/button.wav
+votl/punch sounds/punch.wav
+votl/pistol sounds/pistol.wav
+votl/hurt sounds/hurt.wav
+votl/hit sounds/hit.wav
+votl/death sounds/death.wav
+votl/door sounds/door.wav
+weapons/pistol sounds/pistol.wav

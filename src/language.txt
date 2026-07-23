@@ -1,0 +1,13 @@
+[enu default]
+MAP_THRESHOLD_COURT = "Threshold Court";
+MAP_SUNLESS_GARDEN = "Sunless Garden";
+MAP_ASHEN_WELL = "Ashen Well";
+MAP_THIRD_GATE = "Third Gate";
+TXT_HUB1_ENTER = "The first lantern wakes beneath a sealed court.";
+TXT_HUB1_EXIT = "The court remembers your passage.";
+TAG_VOTL_FOCUS = "Lantern Focus";
+PICKUP_VOTL_FOCUS = "You take up the lantern focus.";
+PICKUP_VOTL_HUBKEY = "You found the hub key.";
+PICKUP_VOTL_GATESIGNAL = "A distant gate unlocks.";
+TXT_NEED_VOTL_HUBKEY = "The portal is sealed. Find the hub key.";
+TXT_NEED_VOTL_GATESIGNAL = "A distant mechanism must open this portal.";

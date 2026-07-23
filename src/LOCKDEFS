@@ -1,0 +1,15 @@
+Lock 201 Doom
+{
+	VOTLHubKey
+	Message "$TXT_NEED_VOTL_HUBKEY"
+	RemoteMessage "$TXT_NEED_VOTL_HUBKEY"
+	Mapcolor 226 190 104
+}
+
+Lock 202 Doom
+{
+	VOTLGateSignal
+	Message "$TXT_NEED_VOTL_GATESIGNAL"
+	RemoteMessage "$TXT_NEED_VOTL_GATESIGNAL"
+	Mapcolor 180 120 220
+}
