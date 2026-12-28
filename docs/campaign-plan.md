@@ -1,5 +1,15 @@
 # Campaign Plan: The Ancient Champion and the Veil
 
+**Start with the [player journey](player-journey.md)** for the current story
+and gameplay direction. This earlier regional outline supplies candidate places
+and encounters. Revisit the 22-map estimate after testing the campaign rhythm.
+
+The [act outlines](act-outlines.md) keep the forest's guided sequence, open the upper
+archive and pumps in parallel, offer two approaches to the storm relay, and
+let players prepare both evacuation routes in either order. Give the Veil's
+counteroffensive room for two linked assaults before the final defense.
+The champion's pursuit is deliberate even if the crossing itself is mysterious.
+
 Status: proposed design, based on the supplied shared-world lore brief. All new
 place, artifact, enemy, and character names below are working names, not canon.
 This plan does not assign an identity to the champion or settle the catalyst
@@ -7,9 +17,15 @@ relic's origin. The existing interaction playground remains a mechanics test.
 
 ## Detailed Design Package
 
+The [illustrated location log](locations.md) follows the player through all
+22 proposed maps with six paired environment paintings.
+
+Follow the [mission sequence](missions.md) for the current playable order
+and the ancient magic players can investigate across all six regions.
+
 - [Design research](design-research.md): source observations and mapping rules.
 - [Gameplay design](gameplay-design.md): weapons, enemies, abilities, fourteen
-  required puzzles, and seven optional discovery chains.
+  puzzle cards including alternative paths, and seven optional discovery chains.
 - [Map atlas](map-atlas.md): annotated hub/spoke layouts and encounter placement.
 
 Required progress is approachable without exhaustive searching. Exploration
@@ -167,7 +183,7 @@ Pilgrim Stair, and Crown Observatory. Shortcuts make repeated ascents manageable
 - Pilgrim Stair: raise stairs and use lifts to reconnect a ritual journey. Place
   resting platforms between hazards; avoid precision platforming as a main test.
 - Crown Observatory: investigate a failed attempt to command the guardian.
-  Synchronize three systems using generous, readable timing windows.
+  Either climb reaches the Rod. Disable two feeds in either order and divert the signal.
 
 Artifact: the Grounding Rod, which redirects marked discharges and briefly
 interrupts certain constructs. It is useful in combat without becoming mandatory

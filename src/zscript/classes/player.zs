@@ -1,5 +1,15 @@
 class VOTLPlayer : PlayerPawn
 {
+	bool useInReach;
+	int finalTicks;
+
+	// Match Use's horizontal reach. Check below eye height for low handles.
+	bool FacingUsable(double zOffset)
+	{
+		FLineTraceData trace;
+		LineTrace(angle, 64, 0, TRF_ALLACTORS | TRF_BLOCKUSE, zOffset, 0, 0, trace);
+		return trace.HitActor != null && trace.HitActor.bUseSpecial;
+	}
 	Default
 	{
 		Speed 1.0;
@@ -14,6 +24,10 @@ class VOTLPlayer : PlayerPawn
 		Player.StartItem "VOTLHand";
 		Player.WeaponSlot 1, "VOTLHand";
 		Player.WeaponSlot 2, "VOTLPistol";
+		Player.WeaponSlot 3, "BrassScatter";
+		Player.WeaponSlot 4, "RimeBow";
+		Player.WeaponSlot 5, "ForgeMaul";
+		Player.WeaponSlot 6, "RiftScepter";
 		Player.ColorRange 112, 127;
 	}
 
@@ -26,11 +40,13 @@ class VOTLPlayer : PlayerPawn
 		}
 
 		Super.Tick();
+		if (player && health > 0 && level.MapName.Left(3) == "CMP")
+			useInReach = FacingUsable(0) || FacingUsable(-18);
 	}
 
 	override void FireWeapon(State stat)
 	{
-		if (FindInventory("VOTLDialogueState") != null)
+		if (finalTicks > 0 || FindInventory("VOTLDialogueState") != null)
 		{
 			return;
 		}
@@ -40,7 +56,7 @@ class VOTLPlayer : PlayerPawn
 
 	override void FireWeaponAlt(State stat)
 	{
-		if (FindInventory("VOTLDialogueState") != null)
+		if (finalTicks > 0 || FindInventory("VOTLDialogueState") != null)
 		{
 			return;
 		}

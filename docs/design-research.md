@@ -106,3 +106,32 @@ least three distinct rewards without repeating the same interaction?
 Test with a new player. Record wrong turns, unclear interactions, softlocks,
 repeated travel, combat damage, resource starvation, and missed visual payoffs.
 Tune from observation rather than assuming that a diagram proves good pacing.
+
+## Campaign review: the player sees the consequence
+
+Use these tests for the next detailing passes. They are design interpretations,
+not quotations or a claim that the prototype passes a blind playtest.
+
+- **Can I recognize the route from the other direction?** Apply
+  [Romero's landmark advice](https://www.helldoradoteam.com/2018/12/19/john-romeros-level-design-tips/)
+  at the scale of the town: apple trees, wheel, dead trunks and north bell.
+  Ask a first-time player to point out each route from the well.
+- **Did I learn a rule or just press two adjacent objects?** Following
+  [Ron Gilbert's puzzle design essay](https://grumpygamer.com/why_adventure_games_suck/),
+  let the player reverse the divider and observe the west trough before
+  committing. The optional workshop crank operates the same machinery.
+  Both solutions must restore the water, light the lantern and open the grove.
+- **Can I recover a clue I missed?** The automap recalls observations by
+  region. On a return to the village, the scout and cart gather at the board.
+  Test the quiet route too: missing the cart signal must never lock the road.
+- **Does fighting change where I stand?** Use the questions raised by
+  [DOOM's push-forward combat talk](https://www.gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in)
+  without adopting mandatory aggression. Check the mill's covered caster
+  pickup, the orchard's sidestep lane, and the final shelter's exposed flank.
+  The current campaign gauntlet and caster both hit for 15 before modifiers;
+  the gauntlet has 80 reach, the caster spends one charge. Compare first-time
+  clear rates before changing enemy health or adding more ammunition.
+
+Remaining checks: recognition of the three grove sites without compass
+directions, alternate approaches to repeated ranged encounters, and whether
+players recall the shelter during the second wave without a verbal hint.

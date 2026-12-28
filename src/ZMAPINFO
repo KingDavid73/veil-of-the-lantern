@@ -1,3 +1,15 @@
+automap
+{
+	base = "Doom"
+	Background = "10 16 1b"
+	WallColor = "ff e0 a5"
+	FloorDiffWallColor = "69 b6 bb"
+	CeilingDiffWallColor = "b3 98 80"
+	YourColor = "ff ff ff"
+	InterTeleportColor = "ff 79 40"
+	LockedColor = "ff 79 40"
+}
+
 gameinfo
 {
 	titlepage = "TITLEPIC"
@@ -51,7 +63,7 @@ gameinfo
 }
 
 clearepisodes
-episode MAP01
+episode CMP01
 {
 	name = "Begin"
 }
@@ -76,7 +88,424 @@ episode MAP01
 		30040 = VOTLHubNPC
 		30100 = VOTLMeleeEnemy
 		30101 = VOTLRangedEnemy
+		30200 = RoadOak
+		30201 = RoadAutumn
+		30202 = RoadSnag
+		30203 = RoadBlight
+		30204 = RoadCloth
+		30205 = RoadToken
+		30206 = RoadCart
+		30207 = RoadWright
+		30208 = RoadBell
+		30209 = RoadFern
+		30210 = RoadMill
+		30211 = RoadLantern
+		30212 = RoadRubble
+		30300 = VillageWell
+		30301 = VillageStall
+		30302 = VillageBarrels
+		30303 = VillageGrower
+		30304 = VillageScout
+		30305 = VillageTender
+		30306 = VillageLaundry
+		30307 = VillageBoard
+		30308 = VillageOven
+		30400 = RootboundBeast
+		30401 = OrchardTree
+		30402 = SluiceKey
+		30403 = KeeperGrave
+		30404 = PickerBasket
+		30405 = MillLatch
+		30406 = OrchardWicket
+		30407 = KeeperEcho
+		30500 = ThornBearer
+		30501 = FlourSacks
+		30502 = MillWheel
+		30503 = MillDivider
+		30504 = MillBypass
+		30505 = MillLamp
+		30506 = MillTestCup
+		30507 = WorkshopRing
+		30508 = CasterLens
+		30509 = VillageFlow
+		30510 = CellarPlan
+		30511 = WorkshopCrank
+		30512 = VillageCart
+		30600 = PruningStone
+		30601 = DrawingStone
+		30602 = OfferingStone
+		30603 = ChippedCup
+		30604 = FragmentedKeeper
+		30605 = ListeningRoots
+		30606 = FourthPrint
+		30607 = GroveCarving
+		30608 = GroveLight
+		30609 = RootArch
+		30610 = GrovePass
+		30611 = NorthRoots
+		30700 = Ferryman
+		30701 = Archivist
+		30702 = SailingList
+		30703 = HarborBeacon
+		30704 = LandingLock
+		30705 = OldBerth
+		30706 = BasinLever
+		30707 = FloatSpar
+		30708 = ServiceLever
+		30709 = OarCabinet
+		30710 = SealedRecord
+		30711 = EmptyShelf
+		30712 = BellStand
+		30713 = HarborRope
+		30714 = ShelterRope
+		30715 = DepartureRope
+		30716 = ShrineClamp
+		30717 = BoundGuard
+		30718 = FerryPassenger
+		30719 = Fishmonger
+		30720 = RedSail
+		30721 = QuayFerry
+		30722 = WharfCrane
+		30723 = FishStall
+		30724 = LobsterPots
+		30725 = QuayBollard
+		30726 = DockLight
+		30727 = RidgeGate
+		30800 = RidgeEngineer
+		30801 = FreightCar
+		30802 = RidgeFlag
+		30804 = BrokenHalo
+		30806 = ColdBowl
+		30807 = RailStop
+		30808 = FreightLift
+		30809 = FirstOffering
+		30810 = SecondOffering
+		30811 = RodRack
+		30812 = ScreenContact
+		30813 = GunContact
+		30814 = GuardContact
+		30815 = RepairBook
+		30816 = ThirdContact
+		30817 = CrownGun
+		30818 = CrownGuard
+		30819 = StormPulse
+		30900 = AshWagon
+		30901 = WagonMaster
+		30902 = GrainStack
+		30903 = RefugeGate
+		30904 = VesselRack
+		30905 = KilnShell
+		30906 = SeizedAxle
+		30907 = FireBox
+		30908 = Clinker
+		30909 = BankPin
+		30910 = FarPin
+		30911 = SignalBoard
+		30912 = FurnaceFace
+		30913 = FurnaceFeed
+		30914 = FurnaceClamp
+		30915 = EastClamp
+		30916 = StoneHand
+		30917 = FurnaceWarden
+		30918 = AshReader
+		30919 = ClayImpression
+		31000 = FordTether
+		31001 = RiverBasin
+		31002 = BreadHost
+		31003 = RefugeGuest
+		31004 = ShiftServer
+		31005 = CourtLatch
+		31006 = ReadingDesk
+		31007 = HallWarden
+		31008 = AssignmentLever
+		31009 = RoofSeal
+		31010 = TraySeal
+		31011 = HiddenPlate
+		31012 = CordDesk
+		31013 = RefugeClock
+		31014 = OldCord
+		31015 = WindLamp
+		31016 = OathGuard
+		31017 = OathDesk
+		31018 = PassingArmor
+		31100 = GateScout
+		31101 = DryMooring
+		31102 = EmptyArch
+		31103 = DispatchWheel
+		31104 = HollowRank
+		31105 = TrackingEye
+		31106 = Receiver
+		31107 = ReserveSweep
+		31108 = DustEcho
+		31109 = DispatchGate
+		31110 = TensionWheel
+		31111 = RightWheel
+		31112 = OldOrder
+		31113 = OrderCommander
+		31114 = Fracture
+		31115 = LivingBranch
+		31116 = DeepBranch
+		31117 = ProtectionStone
+		31118 = WatchBell
+		31120 = RoadTraveler
+		31121 = LastRail
+		31122 = RiverFamily
+		31123 = LastWatch
+		31124 = LastCart
+		31125 = BrassScatter
+		31126 = RimeBow
+		31127 = BrassEye
+		31128 = ColdRunner
+		31129 = WatchArch
+		31130 = ForgeMaul
+		31131 = RiftScepter
+		31132 = CinderHound
+		31133 = PyreAcolyte
+		31134 = BladeMantle
+		31135 = Clinker
 	}
+
+map CMP21 "War of Remnants"
+{
+	levelnum = 121
+	cluster = 2
+	sky1 = "FVEIL", 0.03
+	music = "VOTLTEST"
+	fade = "32 4A 50"
+	fogdensity = 39
+	nointermission
+}
+
+map CMP22 "Convergence"
+{
+	next = "EndTitle"
+	levelnum = 122
+	cluster = 2
+	sky1 = "FVEIL", 0.03
+	music = "VOTLTEST"
+	fade = "32 4A 50"
+	fogdensity = 39
+	nointermission
+}
+
+map CMP18 "Refuge of Unchanging Names"
+{
+	levelnum = 118
+	cluster = 2
+	sky1 = "FREFUGE", 0
+	music = "VOTLTEST"
+	fade = "A2 79 48"
+	fogdensity = 22
+	nointermission
+}
+
+map CMP19 "Hall of Assignments"
+{
+	levelnum = 119
+	cluster = 2
+	sky1 = "FREFUGE", 0
+	music = "VOTLTEST"
+	fade = "A2 79 48"
+	fogdensity = 22
+	nointermission
+}
+
+map CMP20 "Released Passage"
+{
+	levelnum = 120
+	cluster = 2
+	sky1 = "FREFUGE", 0
+	music = "VOTLTEST"
+	fade = "A2 79 48"
+	fogdensity = 22
+	nointermission
+}
+
+map CMP14 "Hearth Refuge"
+{
+	levelnum = 114
+	cluster = 2
+	sky1 = "FASH", 0.012
+	music = "VOTLTEST"
+	fade = "76 40 31"
+	fogdensity = 54
+	nointermission
+}
+
+map CMP15 "Cinder Aqueduct"
+{
+	levelnum = 115
+	cluster = 2
+	sky1 = "FASH", 0.012
+	music = "VOTLTEST"
+	fade = "76 40 31"
+	fogdensity = 54
+	nointermission
+}
+
+map CMP16 "Granary District"
+{
+	levelnum = 116
+	cluster = 2
+	sky1 = "FASH", 0.012
+	music = "VOTLTEST"
+	fade = "76 40 31"
+	fogdensity = 54
+	nointermission
+}
+
+map CMP17 "Furnace Shrine"
+{
+	levelnum = 117
+	cluster = 2
+	sky1 = "FASH", 0.012
+	music = "VOTLTEST"
+	fade = "76 40 31"
+	fogdensity = 54
+	nointermission
+}
+
+map CMP10 "Understation"
+{
+	levelnum = 110
+	cluster = 2
+	sky1 = "FRIDGE", 0.025
+	music = "VOTLTEST"
+	fade = "44 50 6B"
+	fogdensity = 38
+	nointermission
+}
+
+map CMP11 "Grounding Yard"
+{
+	levelnum = 111
+	cluster = 2
+	sky1 = "FRIDGE", 0.025
+	music = "VOTLTEST"
+	fade = "44 50 6B"
+	fogdensity = 38
+	nointermission
+}
+
+map CMP12 "Pilgrim Stair"
+{
+	levelnum = 112
+	cluster = 2
+	sky1 = "FRIDGE", 0.025
+	music = "VOTLTEST"
+	fade = "44 50 6B"
+	fogdensity = 38
+	nointermission
+}
+
+map CMP13 "Crown Observatory"
+{
+	levelnum = 113
+	cluster = 2
+	sky1 = "FRIDGE", 0.025
+	music = "VOTLTEST"
+	fade = "44 50 6B"
+	fogdensity = 38
+	nointermission
+}
+
+map CMP06 "Tide Court"
+{
+	levelnum = 106
+	cluster = 2
+	sky1 = "HSTORM", 0
+	music = "VOTLTEST"
+	fade = "69 80 89"
+	fogdensity = 48
+	nointermission
+}
+
+map CMP07 "Pump House"
+{
+	levelnum = 107
+	cluster = 2
+	sky1 = "HSTORM", 0
+	music = "VOTLTEST"
+	fade = "69 80 89"
+	fogdensity = 34
+	nointermission
+}
+
+map CMP08 "Archive Quays"
+{
+	levelnum = 108
+	cluster = 2
+	sky1 = "HSTORM", 0
+	music = "VOTLTEST"
+	fade = "69 80 89"
+	fogdensity = 34
+	nointermission
+}
+
+map CMP09 "Bell Sanctuary"
+{
+	levelnum = 109
+	cluster = 2
+	sky1 = "HSTORM", 0
+	music = "VOTLTEST"
+	fade = "69 80 89"
+	fogdensity = 34
+	nointermission
+}
+
+cluster 2
+{
+	hub
+}
+
+map CMP05 "Keeper's Grove"
+{
+	levelnum = 105
+	cluster = 2
+	sky1 = "FDAY", 0
+	music = "VOTLTEST"
+	fade = "25 44 41"
+	fogdensity = 52
+	nointermission
+}
+
+map CMP04 "Mill and Root Channels"
+{
+	levelnum = 104
+	cluster = 2
+	sky1 = "FDAY", 0
+	music = "VOTLTEST"
+	nointermission
+}
+
+map CMP03 "The Fallen Orchard"
+{
+	levelnum = 103
+	cluster = 2
+	sky1 = "FDAY", 0
+	music = "VOTLTEST"
+	nointermission
+}
+
+map CMP02 "Wayfarer's Rest"
+{
+	levelnum = 102
+	cluster = 2
+	sky1 = "FDAY", 0
+	music = "VOTLTEST"
+	nointermission
+}
+
+map CMP01 "The Fading Road"
+{
+	nointermission
+	levelnum = 101
+	cluster = 2
+	sky1 = "FDAY", 0
+	music = "VOTLTEST"
+	fade = "44 50 55"
+	fogdensity = 45
+}
 
 cluster 1
 {

@@ -1,0 +1,133 @@
+version "4.14.0"
+// Load only as a separate -file. Keep the same pawn and its real inventory.
+class CampaignCheck : StaticEventHandler
+{
+    int step, waitFor;
+    Actor hero;
+    Actor findExact(class<Actor> kind)
+    {
+        let it=ThinkerIterator.Create(kind);
+        Actor a;
+        while ((a=Actor(it.Next()))!=null)
+            if (a.GetClass()==kind && a.health>0) return a;
+        return null;
+    }
+    void touch(class<Actor> kind)
+    {
+        let a=findExact(kind);
+        if (!a) { Console.Printf("FAIL missing actor at step %d",step-1); return; }
+        if (a is "Inventory") a.Touch(hero);
+        else a.Used(hero);
+    }
+    void check(class<Inventory> kind)
+    {
+        if (!hero.FindInventory(kind)) Console.Printf("FAIL missing inventory at step %d",step-1);
+    }
+    void moveTo(double x,double y,double z=0)
+    {
+        hero.vel=(0,0,0);
+        hero.SetOrigin((x*64,y*64,z),false);
+    }
+    void travel(int map,double x,double y,int dx,int dy,int z=0)
+    {
+        if (level.levelnum!=100+map) Console.Printf("FAIL wrong map at step %d",step);
+        moveTo(x-dx*0.3,y-dy*0.3,z);
+        hero.vel=(dx*24,dy*24,0);
+        waitFor=15;
+    }
+    void clearWave()
+    {
+        let it=ThinkerIterator.Create("Actor");
+        Actor a;
+        while ((a=Actor(it.Next()))!=null)
+            if (a.bIsMonster && a.bShootable && a.health>0) {
+                Console.Printf("TEST target %s hp %d",a.GetClassName(),a.health);
+                a.DamageMobj(hero,hero,10000,'Normal');
+            }
+        waitFor=58;
+    }
+    override void WorldTick()
+    {
+        hero=players[0].mo;
+        if (!hero || step<0 || --waitFor>0) return;
+        Console.Printf("TEST %d map %d hp %d",step,level.levelnum,hero.health);
+        waitFor=5;
+        switch(step++)
+        {
+        case 0: touch("VOTLPistol"); travel(1,0,56.5,0,1); break;
+        case 1: check("VOTLPistol"); travel(2,-19.5,14,-1,0); break;
+        case 2: touch("SluiceKey"); travel(3,20.5,0,1,0); break;
+        case 3: check("SluiceKey"); touch("MillLatch"); waitFor=48; break;
+        case 4: travel(2,21.5,14,1,0); break;
+        case 5: touch("MillBypass"); if(hero.FindInventory("MillRestored")) Console.Printf("FAIL mill bypass"); touch("MillDivider"); touch("MillBypass"); break;
+        case 6: touch("WitnessLantern"); travel(4,-14.5,0,-1,0); break;
+        case 7: check("WitnessLantern"); check("MillRestored"); travel(2,17.5,25,1,0); break;
+        case 8:
+            touch("OfferingStone"); touch("ChippedCup"); touch("OfferingStone"); touch("PruningStone");
+            if(hero.FindInventory("KeeperAwake")) Console.Printf("FAIL repeated memory");
+            touch("DrawingStone"); touch("ChippedCup"); break;
+        case 9: travel(5,-16.5,-11,-1,0); break;
+        case 10: check("GroveStill"); touch("VillageBoard"); travel(2,0,34.5,0,1); break;
+        case 11: check("CartsCalled"); touch("BrassScatter"); check("BrassScatter"); travel(6,18.5,7,1,0); break;
+        case 12: touch("BasinLever"); waitFor=42; break;
+        case 13: touch("FloatSpar"); touch("ServiceLever"); travel(7,-12.5,0,-1,0); break;
+        case 14: check("DockReady"); travel(6,18.5,19,1,0); break;
+        case 15: touch("OarCabinet"); travel(8,19.5,0,1,0,-12); break;
+        case 16:
+            check("OarMount");
+            if(abs(hero.pos.y-832)>64) Console.Printf("FAIL boat arrival");
+            travel(6,0,27.5,0,1); break;
+        case 17:
+            touch("ShrineClamp"); if(hero.FindInventory("ClampFree")) Console.Printf("FAIL early clamp");
+            touch("BellStand"); touch("DepartureRope"); touch("ShelterRope");
+            if(hero.FindInventory("FerryHome")) Console.Printf("FAIL skipped bell");
+            touch("HarborRope"); touch("ShelterRope"); break;
+        case 18: check("FerryHome"); touch("ShrineClamp"); travel(9,0,-4.5,0,-1); break;
+        case 19: check("ClampFree"); travel(6,-25.5,10,-1,0,64); break;
+        case 20: touch("RimeBow"); check("RimeBow"); travel(10,7,14.5,0,1,-64); break;
+        case 21: touch("RailStop"); moveTo(0,16); touch("FreightLift"); waitFor=65; break;
+        case 22: if(hero.pos.z<127) Console.Printf("FAIL lift"); travel(11,0,19.5,0,1,128); break;
+        case 23: travel(13,0,-6.5,0,-1); break;
+        case 24: travel(10,-7,14.5,0,1,80); break;
+        case 25: touch("FirstOffering"); touch("SecondOffering"); waitFor=65; break;
+        case 26: travel(12,6,21.5,0,1,160); break;
+        case 27: touch("RodRack"); touch("ScreenContact"); break;
+        case 28: touch("GunContact"); touch("GuardContact"); touch("ThirdContact"); waitFor=48; break;
+        case 29: check("StormStill"); travel(13,-17.5,13,-1,0); break;
+        case 30: travel(10,-16.5,5,-1,0); break;
+        case 31: touch("ForgeMaul"); check("ForgeMaul"); travel(14,-18.5,12,-1,0); break;
+        case 32: touch("VesselRack"); touch("SeizedAxle"); touch("FireBox"); travel(15,0,-5.5,0,-1); break;
+        case 33: check("StreetWet"); travel(14,18.5,12,1,0); break;
+        case 34: touch("BankPin"); touch("FarPin"); waitFor=50; break;
+        case 35: touch("SignalBoard"); break;
+        case 36: clearWave(); break;
+        case 37: clearWave(); waitFor=290; break;
+        case 38: check("ConvoySafe"); travel(16,0,-5.5,0,-1); break;
+        case 39: travel(14,0,24.5,0,1); break;
+        case 40: touch("FurnaceFace"); touch("FurnaceFeed"); touch("FurnaceClamp"); touch("EastClamp"); clearWave(); break;
+        case 41: check("FurnaceSilent"); touch("StoneHand"); break;
+        case 42: touch("StoneHand"); waitFor=15; break;
+        case 43: touch("FordTether"); travel(18,12.5,19,1,0); break;
+        case 44:
+            touch("HallWarden"); touch("TraySeal");
+            if(hero.FindInventory("TrayFree")) Console.Printf("FAIL unsigned tray");
+            touch("AssignmentLever"); check("TraySeen"); touch("RoofSeal"); touch("TraySeal");
+            if(hero.FindInventory("TrayFree")) Console.Printf("FAIL frozen seal");
+            touch("RoofSeal"); touch("TraySeal"); waitFor=45; break;
+        case 45: check("TrayFree"); travel(19,3,25.5,0,1); break;
+        case 46:
+            if(abs(hero.pos.x+448)>64) Console.Printf("FAIL hatch arrival");
+            touch("BreadHost"); travel(18,0,29.5,0,1); break;
+        case 47: check("ShelterPattern"); touch("WindLamp"); touch("OathDesk"); waitFor=52; break;
+        case 48: travel(20,0,30.5,0,1); break;
+        case 49: touch("RiftScepter"); check("RiftScepter"); touch("DryMooring"); touch("DispatchWheel"); touch("Receiver"); waitFor=50; break;
+        case 50: check("ArchTurned"); check("HornSilent"); travel(21,0,23.5,0,1); break;
+        case 51: moveTo(0,4); touch("TensionWheel"); touch("RightWheel"); waitFor=65; break;
+        case 52: check("OrderBroken"); touch("ProtectionStone"); touch("ProtectionStone"); if(hero.FindInventory("PatternShown")) Console.Printf("FAIL stuck stream"); touch("ProtectionStone"); touch("LivingBranch"); touch("DeepBranch"); touch("WatchBell"); break;
+        case 53: clearWave(); break;
+        case 54: clearWave(); waitFor=230; break;
+        case 55: check("WatchBegun"); moveTo(0,55); touch("LastRail"); waitFor=10; break;
+        case 56: check("SafeRoad"); Console.Printf("TEST COMPLETE"); step=-1; break;
+        }
+    }
+}

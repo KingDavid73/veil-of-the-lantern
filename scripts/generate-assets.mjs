@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { generateRoad } from "./road.mjs";
 import path from "node:path";
 import zlib from "node:zlib";
 
@@ -215,17 +216,58 @@ function writeColormap(file) {
 
 writePlaypal(path.join(src, "PLAYPAL"));
 writeColormap(path.join(src, "COLORMAP"));
-writeWav(path.join(src, "sounds", "pickup.wav"), 0.18, t => Math.sin(2 * Math.PI * (620 + 1800 * t) * t) * (1 - t / 0.18) * 0.35);
-writeWav(path.join(src, "sounds", "button.wav"), 0.18, t => (Math.sin(2 * Math.PI * 120 * t) + Math.sin(2 * Math.PI * 240 * t) * 0.5) * (1 - t / 0.18) * 0.35);
-writeWav(path.join(src, "sounds", "punch.wav"), 0.14, (t, i) => ((i * 1103515245 & 0xffff) / 32768 - 1) * (1 - t / 0.14) * 0.28 + Math.sin(2 * Math.PI * 95 * t) * (1 - t / 0.14) * 0.3);
-writeWav(path.join(src, "sounds", "pistol.wav"), 0.16, (t, i) => ((i * 1664525 & 0xffff) / 32768 - 1) * Math.exp(-28 * t) * 0.85 + Math.sin(2 * Math.PI * 180 * t) * Math.exp(-18 * t) * 0.45);
-writeWav(path.join(src, "sounds", "hurt.wav"), 0.28, t => Math.sin(2 * Math.PI * (260 - 400 * t) * t) * (1 - t / 0.28) * 0.4);
-writeWav(path.join(src, "sounds", "hit.wav"), 0.12, (t, i) => ((i * 22695477 & 0xffff) / 32768 - 1) * (1 - t / 0.12) * 0.35);
-writeWav(path.join(src, "sounds", "death.wav"), 0.5, t => Math.sin(2 * Math.PI * (180 - 130 * t) * t) * (1 - t / 0.5) * 0.45);
-writeWav(path.join(src, "sounds", "door.wav"), 0.75, (t, i) => (Math.sin(2 * Math.PI * 62 * t) * 0.45 + ((i * 134775813 & 0xffff) / 32768 - 1) * 0.12) * (1 - t / 0.75) * 0.45);
+// Layer short transients, filtered noise, resonances and delayed reflections.
+function effects(){
+  const rate=44100;
+  let seed=735;
+  function render(name,seconds,mix){
+    const samples=new Float32Array(Math.round(rate*seconds));
+    let low=0, mid=0;
+    for(let i=0;i<samples.length;i++){
+      const t=i/rate;
+      const white=(seed=seed*16807%2147483647)/1073741824-1;
+      low+=.032*(white-low);
+      mid+=.25*(white-mid);
+      function ring(start,hz,decay,fall=0){
+        const u=t-start;
+        return u<0?0:Math.sin(2*Math.PI*(u*hz+fall*.035*(1-Math.exp(-u/.035))))*Math.exp(-u*decay);
+      }
+      function burst(start,decay,signal){
+        return t<start?0:signal*Math.exp(-(t-start)*decay);
+      }
+      const dry=mix(ring,burst,white,mid,low,t);
+      samples[i]=dry+.21*(samples[i-1583]||0)+.12*(samples[i-3741]||0);
+    }
+    writeWav(path.join(src,"sounds",name+".wav"),seconds,(t,i)=>
+      .79*Math.tanh(samples[i])*Math.min(1,t*1600,(seconds-t)*45),rate);
+  }
+  render("punch",.46,(r,b,w,m,l,t)=>2.5*l*Math.exp(-780*(t-.05)**2)+
+    b(.063,29,1.3*m)+r(.063,69,22,128)+.17*r(.078,1270,47));
+  render("pistol",.94,(r,b,w,m,l)=>b(0,75,w)+b(.007,12,2.7*m)+
+    1.45*r(0,58,13,250)+.28*r(.012,467,7,630)+.18*r(.024,938,6)+b(.09,7,l));
+  render("hit",.37,(r,b,w,m)=>b(0,41,m*2)+r(0,84,24,186)+.33*r(.014,336,29));
+  render("hurt",.53,(r,b,w,m,l)=>b(0,14,l*3)+b(.02,14,m)+
+    .56*r(.008,78,10,98)+.32*r(.013,163,13,178)+.23*r(.05,418,16));
+  render("death",1.12,(r,b,w,m,l)=>b(0,6,l*3)+.46*r(0,45,5,198)+
+    b(.35,9,2*m)+r(.35,54,10,120)+.22*r(.433,337,10));
+  render("button",.42,(r,b,w,m)=>b(0,55,m)+.5*r(0,305,49,320)+
+    b(.067,61,m*1.4)+.66*r(.067,132,29)+.15*r(.069,1620,23));
+  render("pickup",.88,(r,b,w,m)=>b(0,54,m)+.35*r(0,698,9)+
+    .24*r(.05,1046,7)+.16*r(.059,2104,10)+.12*r(.08,1397,6));
+  render("door",1.32,(r,b,w,m,l,t)=>b(0,16,m)+r(0,68,15,148)+
+    Math.min(1,t*9,Math.max(0,1-t)*8)*(2*l+.33*m)*(.78+.22*Math.sin(t*63))+
+    b(.96,19,m)+r(.96,52,14,117));
+  for(const [i,hz] of [196,247,294].entries()){
+    render("tide"+i,3.8,(r,b,w,m)=>b(0,68,m*.5)+.32*r(0,hz,1.6)+
+      .21*r(0,hz*2.01,1.9)+.14*r(0,hz*2.38,2.6)+.13*r(0,hz*3,3)+.07*r(0,hz*5.42,5));
+  }
+  render("quay",11,(r,b,w,m,l,t)=>{
+    const surge=.5+.3*Math.sin(1.71*t)+.2*Math.cos(4*t);
+    return (.65*l+.07*m)*surge+.036*r(2,149,3,-36)+.04*r(7,106,2,28);
+  });
+}
+effects();
 writeMidi(path.join(src, "music", "VOTLTEST.mid"));
-writePng(path.join(src, "graphics", "TITLEPIC.png"), 320, 200, () => [0, 0, 0, 255]);
-writePng(path.join(src, "graphics", "CREDIT.png"), 320, 200, () => [0, 0, 0, 255]);
 writePng(path.join(src, "graphics", "CURSOR.png"), 16, 16, (x, y) => {
   const edge = x === y || x === 0 || y === 15;
   return edge ? [216, 182, 111, 255] : [0, 0, 0, 0];
@@ -371,61 +413,7 @@ writePng(path.join(src, "sprites", "VAMOA0.png"), 24, 24, (x, y) => {
   return [0, 0, 0, 0];
 }, { grab: { x: 12, y: 24 } });
 
-writePng(path.join(src, "sprites", "VFSTA0.png"), 96, 96, (x, y) => {
-  const wrist = x >= 35 && x <= 60 && y >= 58 && y <= 95;
-  const fist = Math.hypot(x - 48, y - 50) <= 24;
-  const knuckle = y >= 30 && y <= 45 && x >= 24 && x <= 72 && ((x - 24) % 13 < 8);
-  if (knuckle) return [238, 210, 162, 255];
-  if (fist || wrist) return [190, 145, 104, 255];
-  return [0, 0, 0, 0];
-}, { grab: { x: -112, y: -72 } });
-
-writePng(path.join(src, "sprites", "VFSTB0.png"), 96, 96, (x, y) => {
-  const wrist = x >= 36 && x <= 62 && y >= 60 && y <= 95;
-  const fist = Math.hypot(x - 48, y - 43) <= 26;
-  const knuckle = y >= 20 && y <= 37 && x >= 22 && x <= 74 && ((x - 22) % 13 < 8);
-  if (knuckle) return [238, 210, 162, 255];
-  if (fist || wrist) return [190, 145, 104, 255];
-  return [0, 0, 0, 0];
-}, { grab: { x: -112, y: -72 } });
-
-writePng(path.join(src, "sprites", "VFSTC0.png"), 96, 96, (x, y) => {
-  const arm = x >= 40 && x <= 66 && y >= 22 && y <= 95;
-  const fist = Math.hypot(x - 52, y - 22) <= 24;
-  if (fist) return [238, 210, 162, 255];
-  if (arm) return [190, 145, 104, 255];
-  return [0, 0, 0, 0];
-}, { grab: { x: -112, y: -72 } });
-
-writePng(path.join(src, "sprites", "VPISA0.png"), 128, 96, (x, y) => {
-  const grip = x >= 70 && x <= 92 && y >= 52 && y <= 90;
-  const slide = x >= 36 && x <= 96 && y >= 34 && y <= 52;
-  const barrel = x >= 24 && x <= 38 && y >= 38 && y <= 47;
-  const trigger = Math.hypot(x - 68, y - 60) < 9 && x < 70;
-  if (trigger) return [20, 18, 24, 255];
-  if (grip || slide || barrel) return [92, 88, 96, 255];
-  return [0, 0, 0, 0];
-}, { grab: { x: -96, y: -72 } });
-
-writePng(path.join(src, "sprites", "VPISB0.png"), 128, 96, (x, y) => {
-  const flash = Math.abs(x - 20) + Math.abs(y - 42) < 20;
-  if (flash) return [255, 236, 158, 255];
-  const grip = x >= 72 && x <= 94 && y >= 52 && y <= 90;
-  const slide = x >= 38 && x <= 98 && y >= 34 && y <= 52;
-  const barrel = x >= 22 && x <= 40 && y >= 38 && y <= 47;
-  if (grip || slide || barrel) return [112, 108, 116, 255];
-  return [0, 0, 0, 0];
-}, { grab: { x: -96, y: -72 } });
-
-writePng(path.join(src, "sprites", "VPGNA0.png"), 64, 40, (x, y) => {
-  const grip = x >= 38 && x <= 49 && y >= 19 && y <= 36;
-  const slide = x >= 14 && x <= 52 && y >= 10 && y <= 20;
-  const barrel = x >= 7 && x <= 15 && y >= 13 && y <= 18;
-  const trigger = Math.hypot(x - 36, y - 24) < 5 && x < 38;
-  if (trigger) return [20, 18, 24, 255];
-  if (grip || slide || barrel) return [118, 112, 122, 255];
-  return [0, 0, 0, 0];
-}, { grab: { x: 32, y: 38 } });
+// Weapon frames and the focus pickup are authored PNGs in src/sprites.
 
 writePng(path.join(src, "sprites", "VNPCA0.png"), 64, 96, (x, y) => {
   const hood = Math.hypot((x - 32) / 18, (y - 24) / 20) <= 1;
@@ -853,3 +841,8 @@ mapWad("MAP04", spokeMap(4, "PORTAL_C", `${buttonThing(0, -184, 90, 30012)}
 ${weaponThing(0, 32, 90, 30030)}`, "VBTNOFF"));
 
 console.log("Generated hub lock/key/button test maps MAP01-MAP04");
+writePng(path.join(src, "sprites", "VAMBA0.png"), 22, 22, (x,y) => {
+  const r=Math.hypot(x-10.5,y-10.5);
+  return [255,Math.max(32,255-r*23),Math.max(5,255-r*47),Math.min(255,Math.max(0,420-r*41))];
+}, {grab:{x:11,y:11}});
+generateRoad({ src, writePng, mapWad, playerStart, controllerThing, enemyThing, sectorFields });

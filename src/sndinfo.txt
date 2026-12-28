@@ -7,3 +7,12 @@ votl/hit sounds/hit.wav
 votl/death sounds/death.wav
 votl/door sounds/door.wav
 weapons/pistol sounds/pistol.wav
+port/low sounds/tide0.wav
+port/mid sounds/tide1.wav
+port/high sounds/tide2.wav
+port/quay sounds/quay.wav
+watch/knock sounds/impactWood_light_002.ogg
+watch/reply sounds/impactWood_light_003.ogg
+watch/winch sounds/doorOpen_2.ogg
+watch/lock sounds/doorClose_4.ogg
+watch/string sounds/chop.ogg

@@ -1,5 +1,9 @@
 # Gameplay Design Specification
 
+See the [act outlines](act-outlines.md) for the current puzzle order and encounter goals.
+Granary preparation and P10 work in either order before the defense.
+P14 follows both raids.
+
 Proposed values for greyboxing, not implemented behavior or final balance.
 Read with [campaign plan](campaign-plan.md), [research](design-research.md), and
 [map atlas](map-atlas.md). New names remain provisional.
@@ -93,7 +97,7 @@ on default infighting as a universal solution. Recoverable characters have
 specific authored anchors; the lantern is not a universal mind-control tool.
 Implement custom positioning for casters only when its benefit is demonstrated.
 
-## Required Puzzle Cards
+## Campaign Puzzle Cards
 
 Each card lists clue -> action -> feedback -> consequence. No combat interrupts
 the first teaching example of a new mechanism.
@@ -103,17 +107,17 @@ the first teaching example of a new mechanism.
 | P01 | Orchard | Sluice emblem matches shelter key; use key at mill gate | Gate opens, key remains in quest inventory | Key reachable without combat or secrets |
 | P02 | Mill | Visible split channel feeds well or grove; open bypass then both valves | Water moves; hub well fills and grove access clears | Both valves toggle; bypass cannot permanently close |
 | P03 | Grove | Three reliefs show name, relationship, offering; lantern reveals matching sites | Three seals light; guardian briefly recognizes community | Order-independent sockets; wrong use explains mismatch |
-| P04 | Pump House | Gauge shows low/service/high levels; lower to access mechanism, raise to bridge quay | Waterline and hub dock visibly change | Return ladder/lift at every level; no breath timer on main route |
-| P05 | Archive | Two public plaques identify a disputed vessel; match its seal to ledger cabinet | Recover bell mount; optional testimony complicates story | Main clue repeated near cabinet; no random combination |
+| P04 | Pump House | Lower the basin, free the float and raise to service height | Pontoon latches at the lower quay | Accessible before P05, with a dry return at every height |
+| P05 | Upper archive | Follow the split-oar plaque to the matching cabinet | Take the bell mount and open the shutter | Dry upper entrance available before P04 |
 | P06 | Sanctuary | Three bells marked harbor, refuge, departure; repeat demonstrated order | Fog route stabilizes and hub lighthouse sounds | Sequence replay available; reset without punishment |
-| P07 | Grounding Yard | Conduit diagrams match three terminals; redirect discharge to empty pit | Safe machine powers, rod acquired | Preview active route; switches accessible from safety |
-| P08 | Pilgrim Stair | Each landing shows next step; power three sequential lift relays | Stairs rise; shortcut lift returns directly to hub | No timed jumping; movers stop at authored heights |
-| P09 | Observatory | Align three sighting rings with marked storm anchors | Corridor opens; control construct loses binding | Rings latch independently, no three-switch sprint |
-| P10 | Aqueduct | Pipes identify cold reservoir and furnace sockets; move heat to repair flow | Coolant clears refuge route | Heat unit can be recalled at source socket |
-| P11 | Granary | Refuge map names two barricades; open route and defend finite evacuation | Civilians reach safety; return gate opens | Civilians safe from incidental shots; retry from checkpoint |
-| P12 | Shrine | Existing communal rite identifies vessel's owner and use; place at convergence | Enemy retreat path becomes accessible | Optional sacrifice history enriches context, not solution |
+| P07 | Yard | Divert the strike to the pit | Lift opens lower relay entrance | Either P07 or P08 grants access to the Rod |
+| P08 | Stair | Raise the terraces between safe landings | Reach the upper relay balcony | No timed jumps. Can also visit after P09 |
+| P09 | Relay | Take Rod at common landing, ground gun and sentinel feeds in either order, then divert transmission | The pass clears | Each ring latches. Either entrance suffices |
+| P10 | Aqueduct | Move gate heat into kiln with Vessel | Pump cools street permanently | Independent of barricades. Heat can be recalled |
+| P11 | Granary | Release pins in either order, then signal once P10 and both pins are complete | Clear two pushes to evacuate carts | Convoy waits safely between stages |
+| P12 | Shrine | Expose clamps with Vessel and ground their feed before breaking both | Lantern reveals operator and crossing | Each feed stays grounded. Optional history enriches context |
 | P13 | Still Refuge | Assigned names fix roles; inhabitant asks to revise theirs | Release one rule while other anchors sustain refuge | Explicit affected rule; cannot destroy all supports accidentally |
-| P14 | Veil Stronghold | Four familiar anchor symbols connect invasion paths | Disable paths, then bind threshold while defending it | Each objective latches; bounded waves; replenishment on main route |
+| P14 | Convergence | After both raids, test full shelter, open bypass and bind deep branch | Life resumes. Hold the breach to finish | Retry locally with finite enemies and supplies |
 
 ## Optional Discovery Chains
 
